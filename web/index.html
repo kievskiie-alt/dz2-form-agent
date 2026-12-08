@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Регистрация на мероприятие</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">Событие / заявка</p>
+      <h1>Запишитесь на <span class="accent">встречу</span></h1>
+      <p class="lead">
+        Оставьте заявку — она сразу попадёт к AI-агенту организатора. 
+        Никаких ручных пересылок: агент получает новый ответ сам.
+      </p>
+      <div class="notes">
+        <div class="note">
+          <span class="note-dot"></span>
+          <div>
+            <strong>Быстро</strong>
+            <p>Форма занимает меньше минуты.</p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="note-dot"></span>
+          <div>
+            <strong>Напрямую агенту</strong>
+            <p>Ответ автоматически доставляется в канал агента.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="form-title">
+      <div class="card-head">
+        <p class="card-kicker">Форма регистрации</p>
+        <h2 id="form-title">Новая заявка</h2>
+      </div>
+
+      <form id="regForm" novalidate>
+        <input type="hidden" name="form_token" id="form_token" />
+        <!-- Honeypot field for basic bot filtering -->
+        <label class="hp" aria-hidden="true">Website
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <label for="name">Имя *</label>
+          <input id="name" name="name" type="text" maxlength="80" required placeholder="Иван Петров" autocomplete="name" />
+          <p class="error" data-error-for="name"></p>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" maxlength="120" required placeholder="ivan@example.com" autocomplete="email" />
+            <p class="error" data-error-for="email"></p>
+          </div>
+          <div class="field">
+            <label for="telegram">Telegram</label>
+            <input id="telegram" name="telegram" type="text" maxlength="64" placeholder="@username" autocomplete="off" />
+            <p class="error" data-error-for="telegram"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="event">Мероприятие *</label>
+          <div class="select-wrap">
+            <select id="event" name="event" required>
+              <option value="" disabled selected>Выберите вариант</option>
+            </select>
+          </div>
+          <p class="error" data-error-for="event"></p>
+        </div>
+
+        <div class="field">
+          <label for="message">Комментарий / вопрос *</label>
+          <textarea id="message" name="message" rows="5" maxlength="1000" required placeholder="Например: хочу разобрать свой кейс по агентам"></textarea>
+          <div class="meta-row">
+            <p class="error" data-error-for="message"></p>
+            <p class="counter"><span id="msgCount">0</span>/1000</p>
+          </div>
+        </div>
+
+        <button type="submit" class="submit" id="submitBtn">
+          <span class="btn-text">Отправить заявку</span>
+        </button>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="fineprint">Отправляя форму, вы передаёте данные организатору для связи по заявке.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>ДЗ №2 · своя форма + агент</span>
+    <span class="footer-muted">данные уходят на ваш обработчик</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
